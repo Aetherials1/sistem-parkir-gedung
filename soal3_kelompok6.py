@@ -1,4 +1,3 @@
-# List wajib sesuai Bagian C
 slots = []
 members = ["BP 1234 AA", "BP 5678 BB"]
 parked = []
@@ -6,7 +5,7 @@ history = []
 
 
 def initialize_slots():
-    # Membuat 6 slot motor (M01-M06) dan 4 slot mobil (C01-C04) menggunakan loop
+    # buat 6 slot motor (M01-M06) dan 4 slot mobil (C01-C04) menggunakan loop
     for i in range(1, 7):
         slots.append([f"M{i:02d}", "motor", ""])
 
@@ -51,7 +50,6 @@ def input_number(message, minimum, maximum):
 
 
 def input_time(message):
-    # Meminta jam format HH:MM, memvalidasi, lalu mengubahnya menjadi total menit sejak 00:00
     while True:
         time = input(message).strip()
 
@@ -108,7 +106,6 @@ def find_vehicle(plate):
 
 
 def find_empty_slot(vehicle_type):
-    # Mencari slot kosong pertama yang sesuai jenis kendaraan
     for i in range(len(slots)):
         if slots[i][1] == vehicle_type and slots[i][2] == "":
             return i
@@ -118,7 +115,6 @@ def find_empty_slot(vehicle_type):
 
 def input_plate():
     while True:
-        # Otomatis ubah ke huruf besar dan rapikan spasi berlebih
         plate = input("Masukkan plat kendaraan: ").strip().upper()
         plate = " ".join(plate.split())
 
@@ -183,7 +179,6 @@ def vehicle_entry():
 
 
 def round_up_hours(minutes):
-    # Pembulatan ke atas: contoh (61 + 59) // 60 = 2 jam, (60 + 59) // 60 = 1 jam
     return (minutes + 59) // 60
 
 
@@ -196,14 +191,11 @@ def calculate_base_fee(vehicle_type, rounded_hours):
 
 
 def calculate_fee(plate, vehicle_type, duration):
-    # 1. Gratis jika durasi <= 15 menit atau terdaftar sebagai member
     if duration <= 15 or plate in members:
         return 0
 
-    # 2. Bulatkan durasi jam ke atas
     rounded_hours = round_up_hours(duration)
 
-    # 3 & 4. Hitung tarif dasar dan terapkan batas maksimal sesuai jenis kendaraan
     fee = calculate_base_fee(vehicle_type, rounded_hours)
 
     if vehicle_type == "motor" and fee > 10000:
@@ -257,7 +249,6 @@ def vehicle_exit():
 
     fee = calculate_fee(plate, vehicle_type, duration)
 
-    # 5. Denda karcis hilang ditambahkan setelah batas maksimal (berlaku juga untuk member)
     if lost_ticket == "y":
         fine = 25000
     else:
@@ -317,7 +308,6 @@ def vehicle_exit():
 
 
 def print_area_slots(title, vehicle_type):
-    # Menampilkan denah slot untuk satu jenis kendaraan (3 slot per baris)
     empty_count = 0
     count = 0
 
